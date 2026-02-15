@@ -6,6 +6,7 @@ import com.vkhoma.routingservice.exception.CountryNotFoundException;
 import com.vkhoma.routingservice.exception.RouteNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
@@ -32,6 +33,7 @@ public class RouteService {
         this.countryRepository = countryRepository;
     }
 
+    @Cacheable(value = "landRoutes", key = "#originCountryCode + '-' + #destinationCountryCode")
     public Mono<List<String>> findLandRoute(String originCountryCode, String destinationCountryCode) {
         log.info("Computing land route from {} to {}", originCountryCode, destinationCountryCode);
 

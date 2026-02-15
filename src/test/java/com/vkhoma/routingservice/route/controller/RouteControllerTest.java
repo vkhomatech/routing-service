@@ -1,11 +1,14 @@
 package com.vkhoma.routingservice.route.controller;
 
+import com.vkhoma.routingservice.config.CacheConfig;
+import com.vkhoma.routingservice.config.TestCacheConfig;
 import com.vkhoma.routingservice.exception.CountryNotFoundException;
 import com.vkhoma.routingservice.exception.RouteNotFoundException;
 import com.vkhoma.routingservice.route.service.RouteService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webflux.test.autoconfigure.WebFluxTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Mono;
@@ -15,6 +18,7 @@ import java.util.List;
 import static org.mockito.Mockito.when;
 
 @WebFluxTest(controllers = RouteController.class)
+@Import(TestCacheConfig.class)
 class RouteControllerTest {
 
     @Autowired
