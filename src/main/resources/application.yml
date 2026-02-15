@@ -1,3 +1,7 @@
 spring:
   application:
     name: routing-service
+
+app:
+  countries:
+    uri: "https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
